@@ -112,6 +112,8 @@ class SigningTests(unittest.TestCase):
 
     def test_installer_imports_only_the_standard_library(self):
         import ast, sys
+import utils.transport
+import utils.session
         for path in ["bootstrap/bootstrap.py", "runner/runner.py"]:
             tree = ast.parse((ROOT / path).read_text())
             modules = {alias.name.split(".")[0] for node in ast.walk(tree) if isinstance(node, ast.Import) for alias in node.names}
